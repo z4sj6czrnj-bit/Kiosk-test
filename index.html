@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Kiosk-Test</title>
+<style>
+  body { margin:0; height:100vh; display:flex; flex-direction:column; gap:20px;
+         align-items:center; justify-content:center;
+         background:linear-gradient(135deg,#102a43,#5b2a6e); color:white;
+         font-family:-apple-system,sans-serif; }
+  #uhr { font-size:80px; font-weight:200; font-variant-numeric:tabular-nums; }
+  button { font:inherit; font-size:20px; color:white; padding:16px 32px;
+           border:1px solid rgba(255,255,255,.3); border-radius:22px;
+           background:rgba(255,255,255,.15); }
+</style>
+</head>
+<body>
+  <div id="uhr"></div>
+  <button id="knopf">Tipp mich an</button>
+<script>
+  const uhr = document.getElementById('uhr');
+  const zeit = () => uhr.textContent = new Date().toLocaleTimeString('de-DE');
+  zeit(); setInterval(zeit, 1000);
+  let n = 0;
+  const knopf = document.getElementById('knopf');
+  knopf.onclick = () => knopf.textContent = `${++n}× angetippt`;
+</script>
+</body>
+</html>
